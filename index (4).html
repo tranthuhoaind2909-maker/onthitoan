@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 Kết Nối Tri Thức - Thỏ Hồng Cầu Vồng 🐰🌈</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 35%, #f3f0ff 70%, #e6fcf5 100%);
+      min-height: 100vh;
+    }
+    .rainbow-bar {
+      height: 6px;
+      background: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff70a6);
+    }
+    .rainbow-border {
+      border: 2px solid transparent;
+      background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(90deg, #ff70a6, #ff9770, #ffd670, #70d6ff, #b388eb);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+    .rainbow-text {
+      background: linear-gradient(90deg, #e63973, #f77f00, #2a9d8f, #4361ee, #9b5de5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bunny-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      box-shadow: 0 10px 25px -5px rgba(244, 114, 182, 0.18);
+      border: 2px solid #fbcfe8;
+    }
+    .tab-active {
+      background: linear-gradient(90deg, #ff6b9d, #ff9ebb);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.35);
+    }
+    .katex { font-size: 1.05em; }
+    .bbt-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 540px;
+      margin: 12px auto;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .bbt-table td, .bbt-table th {
+      border: 1.5px solid #f472b6;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #fff0f6; }
+    ::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 999px; }
+  </style>
+</head>
+<body class="text-slate-800">
+  <div class="rainbow-bar w-full sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="bg-white/90 backdrop-blur-md border-b-2 border-pink-200 sticky top-[6px] z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainView('study')">
+        <svg width="46" height="46" viewBox="0 0 100 100" class="shrink-0">
+          <path d="M10 65 A40 40 0 0 1 90 65" fill="none" stroke="#ff595e" stroke-width="4" stroke-linecap="round"/>
+          <path d="M16 65 A34 34 0 0 1 84 65" fill="none" stroke="#ffca3a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M22 65 A28 28 0 0 1 78 65" fill="none" stroke="#8ac926" stroke-width="4" stroke-linecap="round"/>
+          <path d="M28 65 A22 22 0 0 1 72 65" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="38" cy="34" rx="7" ry="20" transform="rotate(-12 38 34)" fill="#fff" stroke="#f472b6" stroke-width="3"/>
+          <ellipse cx="38" cy="35" rx="3.5" ry="13" transform="rotate(-12 38 35)" fill="#fbcfe8"/>
+          <ellipse cx="62" cy="34" rx="7" ry="20" transform="rotate(12 62 34)" fill="#fff" stroke="#f472b6" stroke-width="3"/>
+          <ellipse cx="62" cy="35" rx="3.5" ry="13" transform="rotate(12 62 35)" fill="#fbcfe8"/>
+          <circle cx="50" cy="64" r="22" fill="#fff" stroke="#f472b6" stroke-width="3"/>
+          <circle cx="42" cy="61" r="2.8" fill="#334155"/>
+          <circle cx="58" cy="61" r="2.8" fill="#334155"/>
+          <ellipse cx="36" cy="67" rx="4" ry="2.5" fill="#fda4af"/>
+          <ellipse cx="64" cy="67" rx="4" ry="2.5" fill="#fda4af"/>
+          <polygon points="48,66 52,66 50,69" fill="#fb7185"/>
+          <path d="M45 71 Q50 75 55 71" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold rainbow-text leading-tight">Toán 12 Kết Nối Tri Thức</h1>
+          <p class="text-xs text-pink-600 font-semibold">Thỏ Hồng Cầu Vồng • Lý thuyết • 10+ Câu/Dạng • 30 Đề Thi Thật</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 flex-wrap">
+        <button id="nav-study" onclick="switchMainView('study')" class="px-4 py-2 rounded-full text-sm font-bold transition tab-active">
+          📚 Học Theo Chương (6 Chương)
+        </button>
+        <button id="nav-exams" onclick="switchMainView('exams')" class="px-4 py-2 rounded-full text-sm font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 transition border border-pink-200">
+          📝 30 Đề Ôn Thi & Chấm Bài
+        </button>
+      </nav>
+
+      <!-- Auth Status Pill -->
+      <div class="flex items-center gap-2">
+        <div id="user-badge" onclick="openAuthModal()" class="cursor-pointer flex items-center gap-2 bg-gradient-to-r from-pink-100 via-purple-100 to-sky-100 px-3.5 py-1.5 rounded-full border-2 border-pink-300 hover:shadow transition">
+          <span id="user-avatar" class="text-lg">🐰</span>
+          <div class="text-left">
+            <div id="user-name-display" class="text-xs font-bold text-pink-800">Học sinh: Khách</div>
+            <div id="user-role-display" class="text-[10px] font-semibold text-purple-600">Bấm để đổi Học sinh / Admin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- VIEW 1: STUDY BY CHAPTERS -->
+    <section id="view-study" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Sidebar Chapters -->
+      <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
+        <div class="bunny-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-pink-700 text-base flex items-center gap-1.5">🌈 Mục Lục Toán 12 (KNTT)</h2>
+            <span class="text-[11px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full font-bold">Tập 1 & 2</span>
+          </div>
+          <div id="chapter-list" class="space-y-2.5 max-h-[75vh] overflow-y-auto pr-1"></div>
+        </div>
+      </aside>
+
+      <!-- Lesson Content Area -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-5">
+        <div class="bunny-card p-5 md:p-7">
+          <div id="lesson-breadcrumb" class="text-xs font-bold text-pink-500 uppercase tracking-wider mb-1"></div>
+          <h2 id="lesson-title" class="text-2xl md:text-3xl font-bold text-slate-800 mb-4"></h2>
+
+          <!-- Sub-tabs inside Lesson -->
+          <div class="flex flex-wrap gap-2 border-b-2 border-pink-100 pb-3 mb-5">
+            <button onclick="switchLessonTab('theory')" id="ltab-theory" class="px-4 py-2 rounded-xl text-sm font-bold tab-active transition">
+              📖 1. Lý Thuyết Trọng Tâm
+            </button>
+            <button onclick="switchLessonTab('method')" id="ltab-method" class="px-4 py-2 rounded-xl text-sm font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 transition">
+              💡 2. Cách Vận Dụng & Mẹo Giải Nhanh
+            </button>
+            <button onclick="switchLessonTab('practice')" id="ltab-practice" class="px-4 py-2 rounded-xl text-sm font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 transition">
+              ✍️ 3. Bài Tập Luyện Tập (10 Câu / Dạng)
+            </button>
+          </div>
+
+          <!-- Tab Content -->
+          <div id="lesson-body" class="space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 30 EXAMS & GRADING SYSTEM -->
+    <section id="view-exams" class="hidden space-y-6">
+      <div class="bunny-card p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-pink-100 pb-4 mb-5">
+          <div>
+            <h2 class="text-2xl font-bold rainbow-text">🐰 Kho 30 Đề Ôn Thi Tốt Nghiệp THPT Toán 12</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Đề 01 có sẵn đề thi thật THPT 2026 (Mã đề 0102) kèm hình vẽ. Đề 02 → 30 là 29 mục trống để Admin tải ảnh đề thi thật lên, học sinh nộp bài và Admin chấm điểm!
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-pink-50 p-2 rounded-xl border border-pink-200">
+            <span class="text-xs font-bold text-pink-700">Chế độ hiện tại:</span>
+            <span id="exam-role-tag" class="px-3 py-1 rounded-lg text-xs font-bold bg-pink-600 text-white">Học sinh</span>
+            <button onclick="openAuthModal()" class="text-xs underline font-bold text-purple-600 hover:text-purple-800 ml-1">Đổi vai trò</button>
+          </div>
+        </div>
+
+        <!-- 30 Exam Slots Grid -->
+        <div class="mb-6">
+          <h3 class="font-bold text-pink-700 mb-3 text-sm">📌 Chọn Đề Thi (01 - 30):</h3>
+          <div id="exam-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2.5"></div>
+        </div>
+
+        <!-- Active Exam Workspace -->
+        <div id="exam-workspace" class="rainbow-border rounded-2xl p-5 bg-white"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bunny-card max-w-md w-full p-6 relative animate-fadeIn">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-pink-600 text-xl font-bold">✕</button>
+      <div class="text-center mb-4">
+        <div class="text-4xl mb-1">🐰🌈</div>
+        <h3 class="text-xl font-bold text-pink-700">Đăng Nhập Hệ Thống Học Tập</h3>
+        <p class="text-xs text-slate-500">Chọn vai trò Học sinh để làm bài hoặc Admin để đăng đề & chấm điểm</p>
+      </div>
+
+      <div class="flex gap-2 mb-4 bg-pink-50 p-1 rounded-xl">
+        <button id="auth-tab-student" onclick="setAuthTab('student')" class="flex-1 py-2 rounded-lg text-sm font-bold tab-active">👩‍🎓 Học Sinh</button>
+        <button id="auth-tab-admin" onclick="setAuthTab('admin')" class="flex-1 py-2 rounded-lg text-sm font-bold text-pink-700">👑 Admin (Giáo Viên)</button>
+      </div>
+
+      <div id="auth-form-student" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên Học sinh</label>
+          <input id="student-name-input" type="text" placeholder="Ví dụ: Nguyễn Thùy Linh" class="w-full px-3.5 py-2 rounded-xl border-2 border-pink-200 focus:border-pink-500 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Lớp / Trường</label>
+          <input id="student-class-input" type="text" placeholder="Ví dụ: 12A1 - THPT Chuyên" class="w-full px-3.5 py-2 rounded-xl border-2 border-pink-200 focus:border-pink-500 outline-none text-sm" />
+        </div>
+        <button onclick="loginAsStudent()" class="w-full py-2.5 rounded-xl font-bold text-white bg-gradient-to-r from-pink-500 to-rose-400 hover:opacity-95 shadow">
+          Vào Học Ngay 🐰
+        </button>
+      </div>
+
+      <div id="auth-form-admin" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tên hiển thị Admin</label>
+          <input id="admin-name-input" type="text" value="Cô Giáo Thỏ Hồng (Admin)" class="w-full px-3.5 py-2 rounded-xl border-2 border-purple-200 focus:border-purple-500 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu Admin (Mặc định: <code class="bg-pink-100 px-1.5 py-0.5 rounded text-pink-700">admin123</code>)</label>
+          <input id="admin-pass-input" type="password" value="admin123" class="w-full px-3.5 py-2 rounded-xl border-2 border-purple-200 focus:border-purple-500 outline-none text-sm" />
+        </div>
+        <p id="admin-error" class="text-xs text-red-500 font-bold hidden">Sai mật khẩu Admin! Gợi ý: admin123</p>
+        <button onclick="loginAsAdmin()" class="w-full py-2.5 rounded-xl font-bold text-white bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 hover:opacity-95 shadow">
+          Đăng Nhập Quyền Admin 👑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU CHƯƠNG TRÌNH TOÁN 12 KẾT NỐI TRI THỨC (6 CHƯƠNG ĐẦY ĐỦ)
+    // =========================================================================
+    // Hàm sinh bộ 10 câu luyện tập chuẩn cấu trúc kèm Giải thích cách làm + Mẹo giải nhanh cho từng dạng
+    function buildTenQuestions(lessonId, topicName, baseTemplates) {
+      const list = [];
+      for (let i = 0; i < 10; i++) {
+        const tpl = baseTemplates[i % baseTemplates.length];
+        const variant = Math.floor(i / baseTemplates.length);
+        list.push(tpl(i + 1, variant));
+      }
+      return list;
+    }
+
+    const CURRICULUM = [
+      {
+        id: "c1",
+        volume: "Tập 1",
+        code: "CHƯƠNG I",
+        title: "ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ HÀM SỐ",
+        lessons: [
+          {
+            id: "b1",
+            code: "Bài 1",
+            title: "Tính đơn điệu và cực trị của hàm số",
+            theory: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-pink-50/80 border border-pink-200">
+                  <h4 class="font-bold text-pink-700 text-base mb-2">1.1. Định nghĩa và điều kiện đủ của tính đơn điệu</h4>
+                  <p class="text-sm leading-relaxed">Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$:</p>
+                  <ul class="list-disc pl-5 text-sm space-y-1 mt-1">
+                    <li>Nếu $f'(x) > 0, \forall x \in K$ thì hàm số <strong>đồng biến</strong> trên $K$.</li>
+                    <li>Nếu $f'(x) < 0, \forall x \in K$ thì hàm số <strong>nghịch biến</strong> trên $K$.</li>
+                    <li><strong>Mở rộng:</strong> Nếu $f'(x) \ge 0$ (hoặc $f'(x) \le 0$) với mọi $x \in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm thì hàm số đồng biến (hoặc nghịch biến) trên $K$.</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-50/80 border border-purple-200">
+                  <h4 class="font-bold text-purple-700 text-base mb-2">1.2. Cực trị của hàm số (Cực đại, Cực tiểu)</h4>
+                  <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li><strong>Điều kiện cần:</strong> Nếu $f(x)$ đạt cực trị tại $x_0$ và có đạo hàm tại $x_0$ thì $f'(x_0) = 0$.</li>
+                    <li><strong>Dấu hiệu 1 (Đổi dấu $f'$):</strong> Qua $x_0$, nếu $f'(x)$ đổi dấu từ $(+)$ sang $(-)$ thì $x_0$ là điểm <strong>cực đại</strong>; đổi dấu từ $(-)$ sang $(+)$ thì $x_0$ là điểm <strong>cực tiểu</strong>.</li>
+                    <li><strong>Dấu hiệu 2 (Dùng $f''$):</strong> Nếu $f'(x_0)=0$ và $f''(x_0) < 0 \Rightarrow x_0$ là điểm cực đại; $f''(x_0) > 0 \Rightarrow x_0$ là điểm cực tiểu.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            methods: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                  <h4 class="font-bold text-amber-800 text-base mb-2">💡 Quy trình 4 bước xét tính đơn điệu & tìm cực trị</h4>
+                  <ol class="list-decimal pl-5 text-sm space-y-1.5">
+                    <li><strong>Bước 1:</strong> Tìm tập xác định $D$ của hàm số (lưu ý điều kiện mẫu khác $0$, biểu thức trong căn $\ge 0$).</li>
+                    <li><strong>Bước 2:</strong> Tính đạo hàm $f'(x)$. Tìm các điểm $x_i \in D$ mà tại đó $f'(x_i) = 0$ hoặc $f'(x)$ không xác định.</li>
+                    <li><strong>Bước 3:</strong> Sắp xếp các điểm $x_i$ theo thứ tự tăng dần và lập <strong>Bảng biến thiên (BBT)</strong>.</li>
+                    <li><strong>Bước 4:</strong> Kết luận các khoảng đồng biến, nghịch biến (dùng ký hiệu "và", <strong>không</strong> dùng dấu $\cup$) và các điểm cực trị.</li>
+                  </ol>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                  <h4 class="font-bold text-sky-800 text-base mb-2">⚡ Mẹo giải nhanh trắc nghiệm & Dạng chứa tham số $m$</h4>
+                  <ul class="list-disc pl-5 text-sm space-y-1.5">
+                    <li><strong>Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \ne 0$):</strong>
+                      <br/>• Đồng biến trên $\mathbb{R} \Leftrightarrow \begin{cases} a > 0 \\ \Delta_{y'} = b^2 - 3ac \le 0 \end{cases}$.
+                      <br/>• Nghịch biến trên $\mathbb{R} \Leftrightarrow \begin{cases} a < 0 \\ \Delta_{y'} = b^2 - 3ac \le 0 \end{cases}$.
+                      <br/>• Có 2 cực trị $\Leftrightarrow b^2 - 3ac > 0$.</li>
+                    <li><strong>Hàm phân thức $y = \frac{ax+b}{cx+d}$ ($ad - bc \ne 0$):</strong>
+                      <br/>• Đồng biến trên từng khoảng xác định $\Leftrightarrow ad - bc > 0$.
+                      <br/>• Đồng biến trên khoảng $(\alpha; \beta) \Leftrightarrow \begin{cases} ad - bc > 0 \\ -\frac{d}{c} \notin (\alpha; \beta) \end{cases}$.</li>
+                    <li><strong>Mẹo bấm Casio:</strong> Dùng chức năng <code>TABLE (Menu 8)</code> cho $f(x)$ với <code>Step = (End - Start)/20</code> để quan sát ngay chiều tăng/giảm của giá trị $f(x)$.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            forms: [
+              {
+                name: "Dạng 1: Xét tính đơn điệu và tìm cực trị của hàm số tường minh",
+                questions: buildTenQuestions("b1_d1", "Đơn điệu tường minh", [
+                  (idx, v) => {
+                    const a = v + 1;
+                    return {
+                      q: `Câu ${idx}: Cho hàm số $y = \frac{1}{3}x^3 - ${a + 1}x^2 + ${2 * a + 1}x - 2$. Hàm số nghịch biến trên khoảng nào dưới đây?`,
+                      options: [`$(1; ${2 * a + 1})$`, `$(-\infty; 1)$`, `$(${2 * a + 1}; +\infty)$`, `$(0; ${a + 1})$`],
+                      ans: 0,
+                      explain: `Ta có $y' = x^2 - ${2 * (a + 1)}x + ${2 * a + 1}$. Giải $y' = 0 \Leftrightarrow x = 1$ hoặc $x = ${2 * a + 1}$. Vì hệ số $a = 1 > 0$ nên $y' < 0$ trong khoảng hai nghiệm $(1; ${2 * a + 1})$.`,
+                      tip: `Với tam thức bậc hai $y' = Ax^2 + Bx + C$ có $A > 0$ và 2 nghiệm $x_1 < x_2$, hàm số luôn nghịch biến trên $(x_1; x_2)$ ("Trong trái, ngoài cùng").`
+                    };
+                  },
+                  (idx, v) => {
+                    const k = v + 2;
+                    return {
+                      q: `Câu ${idx}: Tìm điểm cực đại của hàm số $y = -x^3 + ${3 * k}x + 1$.`,
+                      options: [`$x_{CĐ} = ${Math.sqrt(k) % 1 === 0 ? Math.sqrt(k) : "\sqrt{" + k + "}"}$`, `$x_{CĐ} = -${Math.sqrt(k) % 1 === 0 ? Math.sqrt(k) : "\sqrt{" + k + "}"}$`, `$x_{CĐ} = 0$`, `$x_{CĐ} = ${k}$`],
+                      ans: 0,
+                      explain: `Ta có $y' = -3x^2 + ${3 * k} = 0 \Leftrightarrow x = \pm ${Math.sqrt(k) % 1 === 0 ? Math.sqrt(k) : "\sqrt{" + k + "}"}$. Vì hệ số của $x^3$ là $-1 < 0$ nên nhánh phải đi xuống, do đó điểm cực đại là nghiệm lớn hơn.`,
+                      tip: `Hàm bậc ba có $a < 0$ và 2 cực trị thì $x_{CĐ} > x_{CT}$; ngược lại $a > 0$ thì $x_{CĐ} < x_{CT}$. Không cần vẽ cả BBT!`
+                    };
+                  },
+                  (idx, v) => {
+                    const m = v + 1;
+                    return {
+                      q: `Câu ${idx}: Cho hàm số $y = \frac{${m}x - 1}{x + 1}$. Khẳng định nào sau đây đúng?`,
+                      options: [
+                        `Hàm số đồng biến trên $(-\infty; -1)$ và $(-1; +\infty)$`,
+                        `Hàm số đồng biến trên $\mathbb{R}$`,
+                        `Hàm số nghịch biến trên $\mathbb{R} \setminus \{-1\}$`,
+                        `Hàm số có 1 điểm cực trị`
+                      ],
+                      ans: 0,
+                      explain: `TXĐ: $D = \mathbb{R} \setminus \{-1\}$. Đạo hàm $y' = \frac{${m}.1 - (-1).1}{(x+1)^2} = \frac{${m + 1}}{(x+1)^2} > 0, \forall x \ne -1$. Vậy hàm số đồng biến trên từng khoảng xác định.`,
+                      tip: `Tuyệt đối tránh đáp án "đồng biến trên $\mathbb{R}$" hoặc có dấu hợp $\cup$ đối với hàm phân thức bậc nhất trên bậc nhất!`
+                    };
+                  }
+                ])
+              },
+              {
+                name: "Dạng 2: Tìm tham số m để hàm số đơn điệu trên R hoặc trên một khoảng",
+                questions: buildTenQuestions("b1_d2", "Đơn điệu chứa tham số m", [
+                  (idx, v) => {
+                    const c = v + 1;
+                    return {
+                      q: `Câu ${idx}: Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \frac{1}{3}x^3 - mx^2 + (4m - 3)x + ${c}$ đồng biến trên $\mathbb{R}$?`,
+                      options: [`$3$`, `$2$`, `$4$`, `$5$`],
+                      ans: 0,
+                      explain: `Ta có $y' = x^2 - 2mx + 4m - 3$. Hàm số đồng biến trên $\mathbb{R} \Leftrightarrow y' \ge 0, \forall x \in \mathbb{R} \Leftrightarrow \Delta' = m^2 - (4m - 3) \le 0 \Leftrightarrow 1 \le m \le 3$. Vì $m \in \mathbb{Z} \Rightarrow m \in \{1; 2; 3\}$ (có 3 giá trị).`,
+                      tip: `Nhớ công thức nhanh: $y = \frac{1}{3}x^3 + bx^2 + cx + d$ đồng biến trên $\mathbb{R} \Leftrightarrow b^2 - c \le 0$.`
+                    };
+                  },
+                  (idx, v) => {
+                    const b = v + 2;
+                    return {
+                      q: `Câu ${idx}: Tìm tất cả giá trị của $m$ để hàm số $y = \frac{mx - ${b}}{x - m}$ đồng biến trên từng khoảng xác định.`,
+                      options: [
+                        `$-${Math.sqrt(b) % 1 === 0 ? Math.sqrt(b) : "\sqrt{" + b + "}"} < m < ${Math.sqrt(b) % 1 === 0 ? Math.sqrt(b) : "\sqrt{" + b + "}"}$`,
+                        `$m < -${Math.sqrt(b) % 1 === 0 ? Math.sqrt(b) : "\sqrt{" + b + "}"}$ hoặc $m > ${Math.sqrt(b) % 1 === 0 ? Math.sqrt(b) : "\sqrt{" + b + "}"}$`,
+                        `$-${b} \le m \le ${b}$`,
+                        `$m > 0$`
+                      ],
+                      ans: 0,
+                      explain: `Ta có $y' = \frac{-m^2 + ${b}}{(x-m)^2}$. Hàm số đồng biến trên từng khoảng xác định $\Leftrightarrow -m^2 + ${b} > 0 \Leftrightarrow m^2 < ${b}$.`,
+                      tip: `Với hàm phân thức $\frac{ax+b}{cx+d}$, điều kiện đơn điệu là dấu bất đẳng thức NGẶT ($>$ hoặc $<$), không có dấu bằng vì nếu $ad-bc=0$ hàm trở thành hàm hằng!`
+                    };
+                  }
+                ])
+              }
+            ]
+          },
+          {
+            id: "b2",
+            code: "Bài 2",
+            title: "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+            theory: `
+              <div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 space-y-2 text-sm">
+                <h4 class="font-bold text-pink-700 text-base">Định nghĩa GTLN ($M$) và GTNN ($m$) trên tập $D$</h4>
+                <p>• $M = \max_{x \in D} f(x) \Leftrightarrow \begin{cases} f(x) \le M, \forall x \in D \\ \exists x_0 \in D: f(x_0) = M \end{cases}$.</p>
+                <p>• $m = \min_{x \in D} f(x) \Leftrightarrow \begin{cases} f(x) \ge m, \forall x \in D \\ \exists x_0 \in D: f(x_0) = m \end{cases}$.</p>
+              </div>
+            `,
+            methods: `
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2 text-sm">
+                <h4 class="font-bold text-amber-800 text-base">💡 Quy tắc tìm GTLN - GTNN trên đoạn $[a; b]$ & Mẹo Casio</h4>
+                <p><strong>1. Hàm liên tục trên đoạn $[a; b]$:</strong> Tính $f'(x)$, tìm các nghiệm $x_1, x_2, ... \in (a; b)$. Tính $f(a), f(b), f(x_1), f(x_2), ...$. Số lớn nhất là $\max$, số nhỏ nhất là $\min$.</p>
+                <p><strong>2. Mẹo Casio siêu tốc:</strong> Nhập $f(x)$ vào <code>Menu 8 (Table)</code>, cho <code>Start = a</code>, <code>End = b</code>, <code>Step = (b - a)/29</code>. Quét cột $f(x)$ để đọc ngay GTLN và GTNN chính xác đến 3 chữ số thập phân!</p>
+              </div>
+            `,
+            forms: [
+              {
+                name: "Dạng 1: Tìm GTLN, GTNN của hàm số trên một đoạn hoặc khoảng",
+                questions: buildTenQuestions("b2_d1", "GTLN - GTNN trên đoạn", [
+                  (idx, v) => {
+                    const k = v + 1;
+                    return {
+                      q: `Câu ${idx}: Giá trị lớn nhất của hàm số $f(x) = x^3 - 3x + ${k}$ trên đoạn $[0; 2]$ bằng bao nhiêu?`,
+                      options: [`$${2 + k}$`, `$${k}$`, `$${k - 2}$`, `$${4 + k}$`],
+                      ans: 0,
+                      explain: `Ta có $f'(x) = 3x^2 - 3 = 0 \Leftrightarrow x = 1 \in (0; 2)$ (loại $x = -1$). Tính $f(0) = ${k}$, $f(1) = ${k - 2}$, $f(2) = ${2 + k}$. Vậy $\max_{[0;2]} f(x) = ${2 + k}$.`,
+                      tip: `Chỉ xét các nghiệm của $f'(x)=0$ nằm TRONG khoảng $(a; b)$, nghiệm ngoài đoạn $[a;b]$ phải loại ngay để tránh tính nhầm.`
+                    };
+                  },
+                  (idx, v) => {
+                    const a = v + 2;
+                    return {
+                      q: `Câu ${idx}: Giá trị nhỏ nhất của hàm số $y = x + \frac{${a * a}}{x}$ trên khoảng $(0; +\infty)$ là:`,
+                      options: [`$${2 * a}$`, `$${a}$`, `$${a * a}$`, `$${2 * a + 1}$`],
+                      ans: 0,
+                      explain: `Áp dụng bất đẳng thức Cô-si cho hai số dương $x$ và $\frac{${a * a}}{x}$: $y = x + \frac{${a * a}}{x} \ge 2\sqrt{x \cdot \frac{${a * a}}{x}} = ${2 * a}$. Dấu "=" xảy ra khi $x = ${a} > 0$.`,
+                      tip: `Với hàm dạng $y = x + \frac{k^2}{x}$ trên $(0; +\infty)$, dùng ngay Cô-si: $\min y = 2k$ đạt tại $x = k$.`
+                    };
+                  }
+                ])
+              }
+            ]
+          },
+          {
+            id: "b3",
+            code: "Bài 3",
+            title: "Đường tiệm cận của đồ thị hàm số",
+            theory: `
+              <div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 space-y-2 text-sm">
+                <h4 class="font-bold text-pink-700 text-base">3 loại đường tiệm cận (Chương trình mới 2025-2026)</h4>
+                <p>• <strong>Tiệm cận ngang (TCN):</strong> Đường thẳng $y = y_0$ là TCN nếu $\lim_{x \to +\infty} f(x) = y_0$ hoặc $\lim_{x \to -\infty} f(x) = y_0$.</p>
+                <p>• <strong>Tiệm cận đứng (TCĐ):</strong> Đường thẳng $x = x_0$ là TCĐ nếu ít nhất một trong các giới hạn một bên $\lim_{x \to x_0^+} f(x)$ hoặc $\lim_{x \to x_0^-} f(x)$ bằng $+\infty$ hoặc $-\infty$.</p>
+                <p>• <strong>Tiệm cận xiên (TCX):</strong> Đường thẳng $y = ax + b$ ($a \ne 0$) là TCX nếu $\lim_{x \to +\infty} [f(x) - (ax + b)] = 0$ (hoặc khi $x \to -\infty$).</p>
+              </div>
+            `,
+            methods: `
+              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2 text-sm">
+                <h4 class="font-bold text-sky-800 text-base">⚡ Mẹo tìm nhanh Tiệm cận ngang, đứng, xiên</h4>
+                <p>• <strong>Hàm phân thức $y = \frac{ax+b}{cx+d}$ ($c \ne 0, ad-bc \ne 0$):</strong> TCĐ là $x = -\frac{d}{c}$, TCN là $y = \frac{a}{c}$.</p>
+                <p>• <strong>Tìm TCX $y = ax + b$ của hàm hữu tỉ $y = \frac{P(x)}{Q(x)}$ (bậc tử = bậc mẫu + 1):</strong> Thực hiện phép chia đa thức $P(x)$ cho $Q(x)$ được thương là $ax + b$ và dư $r$. Khi đó $y = ax + b$ chính là tiệm cận xiên!</p>
+                <p>• <strong>Mẹo Casio kiểm tra TCĐ tại $x = x_0$:</strong> Bấm <code>CALC</code> tại $x = x_0 + 10^{-7}$ hoặc $x_0 - 10^{-7}$. Nếu kết quả ra số cực lớn ($\pm 10^7$ trở lên) thì $x = x_0$ là TCĐ.</p>
+              </div>
+            `,
+            forms: [
+              {
+                name: "Dạng 1: Xác định tiệm cận đứng, ngang, xiên của đồ thị hàm số",
+                questions: buildTenQuestions("b3_d1", "Đường tiệm cận", [
+                  (idx, v) => {
+                    const a = v + 2;
+                    return {
+                      q: `Câu ${idx}: Tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \frac{${a}x - 1}{x + ${v + 1}}$ lần lượt là:`,
+                      options: [
+                        `$x = -${v + 1}$ và $y = ${a}$`,
+                        `$x = ${a}$ và $y = -${v + 1}$`,
+                        `$x = ${v + 1}$ và $y = ${a}$`,
+                        `$x = -${v + 1}$ và $y = -1$`
+                      ],
+                      ans: 0,
+                      explain: `Nghiệm mẫu là $x = -${v + 1}$ không làm tử bằng 0 nên TCĐ là $x = -${v + 1}$. Giới hạn $\lim_{x \to \pm\infty} y = ${a}$ nên TCN là $y = ${a}$.`,
+                      tip: `Đứng là $x = \text{nghiệm mẫu}$, Ngang là $y = \frac{\text{hệ số } x \text{ tử}}{\text{hệ số } x \text{ mẫu}}$.`
+                    };
+                  },
+                  (idx, v) => {
+                    const k = v + 1;
+                    return {
+                      q: `Câu ${idx}: Đường tiệm cận xiên của đồ thị hàm số $y = 2x + ${k} - \frac{3}{x - 1}$ có phương trình là:`,
+                      options: [`$y = 2x + ${k}$`, `$y = 2x - 1$`, `$y = ${k}x + 2$`, `$x = 1$`],
+                      ans: 0,
+                      explain: `Vì $\lim_{x \to \pm\infty} [y - (2x + ${k})] = \lim_{x \to \pm\infty} \left(-\frac{3}{x-1}\right) = 0$ nên đường thẳng $y = 2x + ${k}$ là tiệm cận xiên.`,
+                      tip: `Khi hàm đã viết dưới dạng $y = ax + b + \frac{r}{cx+d}$ thì phần đa thức $y = ax + b$ chính là tiệm cận xiên ngay lập tức!`
+                    };
+                  }
+                ])
+              }
+            ]
+          },
+          {
+            id: "b4",
+            code: "Bài 4",
+            title: "Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Sơ đồ khảo sát hàm số</h4><p>1. Tìm tập xác định $D$.<br/>2. Xét sự biến thiên: Tính $y'$, tìm nghiệm $y'=0$, xét dấu $y'$, tìm giới hạn tại vô cực & tiệm cận, lập BBT.<br/>3. Vẽ đồ thị: Xác định giao điểm với trục $Ox, Oy$, tâm đối xứng / trục đối xứng.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm space-y-2"><h4 class="font-bold text-amber-800">⚡ Mẹo nhận diện nhanh đồ thị hàm số</h4><p>• <strong>Nhánh cuối bên phải:</strong> Đi lên $\Rightarrow$ hệ số $a > 0$; đi xuống $\Rightarrow a < 0$.<br/>• <strong>Giao với trục $Oy$ (cho $x = 0$):</strong> Nằm trên $Ox \Rightarrow$ tung độ giao điểm $> 0$; nằm dưới $Ox \Rightarrow < 0$.<br/>• <strong>Tâm đối xứng:</strong> Đồ thị hàm bậc ba nhận điểm uốn $I\left(-\frac{b}{3a}; y(-\frac{b}{3a})\right)$ làm tâm đối xứng; hàm phân thức $\frac{ax+b}{cx+d}$ nhận giao điểm 2 tiệm cận $I\left(-\frac{d}{c}; \frac{a}{c}\right)$ làm tâm đối xứng.</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Nhận diện đồ thị và xác định dấu hệ số hàm số",
+                questions: buildTenQuestions("b4_d1", "Nhận diện đồ thị", [
+                  (idx, v) => ({
+                    q: `Câu ${idx}: Đồ thị hàm số $y = \frac{2x - ${v + 1}}{x + ${v + 2}}$ nhận điểm $I(a; b)$ làm tâm đối xứng. Tính tổng $a + b$.`,
+                    options: [`$${-v}$`, `$${v + 4}$`, `$${2 - v}$`, `$0$`],
+                    ans: 0,
+                    explain: `TCĐ: $x = -${v + 2}$, TCN: $y = 2$. Tâm đối xứng $I(-${v + 2}; 2) \Rightarrow a + b = -${v + 2} + 2 = ${-v}$.`,
+                    tip: `Tâm đối xứng của đồ thị hàm nhất biến luôn là giao điểm của tiệm cận đứng và tiệm cận ngang.`
+                  })
+                ])
+              }
+            ]
+          },
+          {
+            id: "b5",
+            code: "Bài 5",
+            title: "Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Mô hình hóa bài toán tối ưu thực tế</h4><p>• <strong>Bài toán chuyển động:</strong> Quãng đường $s(t)$, vận tốc tức thời $v(t) = s'(t)$, gia tốc tức thời $a(t) = v'(t) = s''(t)$.<br/>• <strong>Bài toán kinh tế:</strong> Doanh thu $R(x) = x \cdot p(x)$, Lợi nhuận $P(x) = R(x) - C(x)$ (Doanh thu trừ Chi phí).</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm space-y-2"><h4 class="font-bold text-sky-800">💡 3 bước giải bài toán tối ưu thực tiễn</h4><p>1. Đặt ẩn $x$ (kèm điều kiện thực tế: $x > 0$, kích thước giới hạn...).<br/>2. Biểu diễn đại lượng cần tối ưu (diện tích, thể tích, chi phí, lợi nhuận) thành hàm số $f(x)$.<br/>3. Tìm GTLN hoặc GTNN của $f(x)$ trên miền xác định bằng đạo hàm $f'(x) = 0$.</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Bài toán tối ưu hình học, vật lý và kinh tế",
+                questions: buildTenQuestions("b5_d1", "Ứng dụng thực tiễn", [
+                  (idx, v) => {
+                    const S = 100 * (v + 1);
+                    return {
+                      q: `Câu ${idx}: Một người muốn rào một mảnh vườn hình chữ nhật có diện tích $${S}\text{ m}^2$. Chu vi nhỏ nhất của mảnh vườn đó bằng bao nhiêu mét?`,
+                      options: [`$${4 * Math.sqrt(S)}$`, `$${2 * Math.sqrt(S)}$`, `$${S / 2}$`, `$${Math.sqrt(S)}$`],
+                      ans: 0,
+                      explain: `Gọi chiều rộng là $x > 0 \Rightarrow$ chiều dài là $\frac{${S}}{x}$. Chu vi $P(x) = 2\left(x + \frac{${S}}{x}\right) \ge 4\sqrt{${S}} = ${4 * Math.sqrt(S)}$. Dấu "=" xảy ra khi mảnh vườn là hình vuông cạnh $\sqrt{${S}}$.`,
+                      tip: `Trong tất cả các hình chữ nhật có cùng diện tích $S$, hình vuông luôn có chu vi nhỏ nhất bằng $4\sqrt{S}$!`
+                    };
+                  }
+                ])
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c2",
+        volume: "Tập 1",
+        code: "CHƯƠNG II",
+        title: "VECTƠ VÀ HỆ TRỤC TỌA ĐỘ TRONG KHÔNG GIAN",
+        lessons: [
+          {
+            id: "b6",
+            code: "Bài 6",
+            title: "Vectơ trong không gian",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Các quy tắc vectơ trong không gian</h4><p>• <strong>Quy tắc hình hộp:</strong> Với hình hộp $ABCD.A'B'C'D'$, ta có $\vec{AB} + \vec{AD} + \vec{AA'} = \vec{AC'}$.<br/>• <strong>Tích vô hướng:</strong> $\vec{u} \cdot \vec{v} = |\vec{u}| \cdot |\vec{v}| \cdot \cos(\vec{u}, \vec{v})$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm space-y-2"><h4 class="font-bold text-amber-800">⚡ Mẹo biến đổi vectơ hình hộp & tứ diện</h4><p>• Gặp hình hộp xuất phát từ 1 đỉnh $A$: Cộng 3 cạnh chung đỉnh $A$ sẽ ra ngay đường chéo xuất phát từ $A$ ($\vec{AC'}$).<br/>• Trung điểm $I$ của $AB$: $\vec{MA} + \vec{MB} = 2\vec{MI}$. Trọng tâm $G$ của $\triangle ABC$: $\vec{MA} + \vec{MB} + \vec{MC} = 3\vec{MG}$.</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Phép toán vectơ và tích vô hướng trong không gian",
+                questions: buildTenQuestions("b6_d1", "Vectơ không gian", [
+                  (idx, v) => ({
+                    q: `Câu ${idx}: Cho hình lập phương $ABCD.A'B'C'D'$ cạnh bằng $${v + 2}$. Tích vô hướng $\vec{AB} \cdot \vec{AC'}$ bằng bao nhiêu?`,
+                    options: [`$${(v + 2) * (v + 2)}$`, `$0$`, `$${2 * (v + 2) * (v + 2)}$`, `$${(v + 2) * (v + 2)}\sqrt{3}$`],
+                    ans: 0,
+                    explain: `Ta có $\vec{AC'} = \vec{AB} + \vec{AD} + \vec{AA'}$. Nhân vô hướng với $\vec{AB}$ (do $\vec{AB} \perp \vec{AD}$ và $\vec{AB} \perp \vec{AA'}$): $\vec{AB} \cdot \vec{AC'} = \vec{AB}^2 + 0 + 0 = ${(v + 2) * (v + 2)}$.`,
+                    tip: `Phân tích vectơ đường chéo theo 3 cạnh vuông góc đôi một sẽ triệt tiêu toàn bộ tích vô hướng chéo!`
+                  })
+                ])
+              }
+            ]
+          },
+          {
+            id: "b7_8",
+            code: "Bài 7 & 8",
+            title: "Hệ trục tọa độ và biểu thức tọa độ các phép toán vectơ",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Công thức tọa độ trong không gian $Oxyz$</h4><p>• $\vec{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$, độ dài $AB = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$.<br/>• $\vec{u} \cdot \vec{v} = x_1x_2 + y_1y_2 + z_1z_2$.<br/>• <strong>Tích có hướng:</strong> $[\vec{u}, \vec{v}] = (y_1z_2 - y_2z_1; z_1x_2 - z_2x_1; x_1y_2 - x_2y_1)$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm space-y-2"><h4 class="font-bold text-sky-800">⚡ Mẹo tìm hình chiếu & đối xứng qua trục/mặt phẳng tọa độ</h4><p>• Chiếu lên trục nào hoặc mặt phẳng nào thì <strong>giữ nguyên tọa độ đó, các thành phần còn lại cho bằng $0$</strong>! Ví dụ: Chiếu $M(a;b;c)$ lên $(Oxy) \Rightarrow M'(a;b;0)$; lên trục $Oz \Rightarrow M''(0;0;c)$.<br/>• Lấy đối xứng thì giữ nguyên thành phần đó và <strong>đổi dấu</strong> các thành phần còn lại.</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Tọa độ điểm, vectơ, trung điểm, trọng tâm",
+                questions: buildTenQuestions("b7_d1", "Tọa độ Oxyz", [
+                  (idx, v) => ({
+                    q: `Câu ${idx}: Trong không gian $Oxyz$, cho $A(2; 3; ${v + 1})$ và $B(4; 1; ${v + 1})$. Tọa độ vectơ $\vec{AB}$ là:`,
+                    options: [`$(2; -2; 0)$`, `$(-2; 2; 0)$`, `$(6; 4; ${2 * v + 2})$`, `$(3; 2; ${v + 1})$`],
+                    ans: 0,
+                    explain: `Ta có $\vec{AB} = (x_B - x_A; y_B - y_A; z_B - z_A) = (4 - 2; 1 - 3; ${v + 1} - ${v + 1}) = (2; -2; 0)$.`,
+                    tip: `Luôn lấy tọa độ điểm SAU trừ tọa độ điểm ĐẦU ($B - A$).`
+                  })
+                ])
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c3",
+        volume: "Tập 1",
+        code: "CHƯƠNG III",
+        title: "CÁC SỐ ĐẶC TRƯNG ĐO MỨC ĐỘ PHÂN TÁN CỦA MẪU SỐ LIỆU GHÉP NHÓM",
+        lessons: [
+          {
+            id: "b9_10",
+            code: "Bài 9 & 10",
+            title: "Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Công thức mẫu số liệu ghép nhóm</h4><p>• <strong>Khoảng biến thiên:</strong> $R = a_{k+1} - a_1$ (đầu mút phải nhóm cuối trừ đầu mút trái nhóm đầu).<br/>• <strong>Tứ phân vị thứ $r$ ($r=1,2,3$):</strong> $Q_r = a_p + \frac{\frac{rn}{4} - cf_{p-1}}{n_p} \cdot (a_{p+1} - a_p)$, khoảng tứ phân vị $\Delta_Q = Q_3 - Q_1$.<br/>• <strong>Phương sai:</strong> $s^2 = \frac{1}{n}\sum_{i=1}^k n_i(c_i - \bar{x})^2$, <strong>Độ lệch chuẩn:</strong> $s = \sqrt{s^2}$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm space-y-2"><h4 class="font-bold text-amber-800">⚡ Mẹo bấm máy tính Casio 580VNX tính ngay $\bar{x}, s^2, s$</h4><p>1. Bật cột tần số: <code>SHIFT + MENU -> Xuống -> 3 (Statistics) -> 1 (On)</code>.<br/>2. Vào <code>MENU 6 -> 1 (1-Variable)</code>.<br/>3. Nhập cột $X$ là <strong>giá trị đại diện</strong> $c_i = \frac{a_i + a_{i+1}}{2}$, cột Freq là tần số $n_i$.<br/>4. Bấm <code>OPTN -> 3 (1-Variable Calc)</code>: đọc ngay $\bar{x}$, phương sai $\sigma^2 x$, độ lệch chuẩn $\sigma x$!</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Tính khoảng biến thiên, tứ phân vị, phương sai và độ lệch chuẩn",
+                questions: buildTenQuestions("b9_d1", "Thống kê ghép nhóm", [
+                  (idx, v) => ({
+                    q: `Câu ${idx}: Một mẫu số liệu ghép nhóm gồm 5 nhóm liên tiếp từ $[10; 20)$ đến $[${50 + 10 * v}; ${60 + 10 * v})$. Khoảng biến thiên $R$ của mẫu số liệu là:`,
+                    options: [`$${50 + 10 * v}$`, `$${40 + 10 * v}$`, `$10$`, `$${60 + 10 * v}$`],
+                    ans: 0,
+                    explain: `Khoảng biến thiên $R = \text{đầu mút phải nhóm cuối} - \text{đầu mút trái nhóm đầu} = ${60 + 10 * v} - 10 = ${50 + 10 * v}$.`,
+                    tip: `Không dùng giá trị đại diện để tính $R$; phải lấy hai đầu mút ngoài cùng trừ cho nhau.`
+                  })
+                ])
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c4",
+        volume: "Tập 2",
+        code: "CHƯƠNG IV",
+        title: "NGUYÊN HÀM VÀ TÍCH PHÂN",
+        lessons: [
+          {
+            id: "b11_12",
+            code: "Bài 11 & 12",
+            title: "Nguyên hàm và Tích phân",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Bảng nguyên hàm cơ bản & Công thức Newton-Leibniz</h4><p>• $\int x^\alpha dx = \frac{x^{\alpha+1}}{\alpha+1} + C$ ($\alpha \ne -1$); $\int \frac{1}{x}dx = \ln|x| + C$.<br/>• $\int \cos x dx = \sin x + C$; $\int \sin x dx = -\cos x + C$; $\int e^x dx = e^x + C$.<br/>• <strong>Tích phân:</strong> $\int_a^b f(x)dx = F(b) - F(a)$ với $F'(x) = f(x)$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm space-y-2"><h4 class="font-bold text-sky-800">⚡ Mẹo chống nhầm dấu Nguyên hàm & Bấm Casio</h4><p>• <strong>Quy tắc đạo hàm ra chữ "c" thì mang dấu trừ:</strong> $(\cos x)' = -\sin x \Rightarrow \int \sin x dx = -\cos x + C$.<br/>• <strong>Hàm hợp bậc nhất $ax+b$:</strong> Luôn nhớ nhân thêm $\frac{1}{a}$ phía trước: $\int f(ax+b)dx = \frac{1}{a}F(ax+b) + C$.<br/>• <strong>Mẹo kiểm tra nguyên hàm bằng Casio:</strong> Bấm $\frac{d}{dx}(\text{Đáp án})\Big|_{x=2} - \text{Đề bài}(2)$. Nếu ra $0$ thì đáp án đúng!</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Tìm nguyên hàm và tính tích phân cơ bản",
+                questions: buildTenQuestions("b11_d1", "Nguyên hàm - Tích phân", [
+                  (idx, v) => {
+                    const k = v + 2;
+                    return {
+                      q: `Câu ${idx}: Cho $\int f(x)dx = \sin x + C$. Khi đó $\int [${k} + f(x)]dx$ bằng:`,
+                      options: [
+                        `$${k}x + \sin x + C$`,
+                        `$${k}x - \sin x + C$`,
+                        `$${k}x + \cos x + C$`,
+                        `$${k} + \sin x + C$`
+                      ],
+                      ans: 0,
+                      explain: `Ta có $\int [${k} + f(x)]dx = \int ${k}dx + \int f(x)dx = ${k}x + \sin x + C$.`,
+                      tip: `Tách tích phân của tổng thành tổng các tích phân, nguyên hàm của hằng số $k$ là $kx$.`
+                    };
+                  }
+                ])
+              }
+            ]
+          },
+          {
+            id: "b13",
+            code: "Bài 13",
+            title: "Ứng dụng hình học của tích phân",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Diện tích hình phẳng & Thể tích khối tròn xoay</h4><p>• <strong>Diện tích hình phẳng</strong> giới hạn bởi $y=f(x), y=g(x), x=a, x=b$: $S = \int_a^b |f(x) - g(x)|dx$.<br/>• <strong>Thể tích khối tròn xoay</strong> khi quay quanh trục $Ox$: $V = \pi \int_a^b [f(x)]^2 dx$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm space-y-2"><h4 class="font-bold text-amber-800">⚡ Mẹo tránh mất điểm câu Thể tích khối tròn xoay</h4><p>• Luôn kiểm tra xem công thức đáp án đã có chữ <strong>$\pi$</strong> ở phía trước và <strong>bình phương $f(x)$</strong> ở bên trong tích phân chưa!<br/>• Khi đề không cho sẵn cận $a, b$: Giải phương trình hoành độ giao điểm $f(x) = g(x)$ để tìm cận nhỏ nhất $a$ và lớn nhất $b$.</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Tính diện tích hình phẳng và thể tích vật thể tròn xoay",
+                questions: buildTenQuestions("b13_d1", "Ứng dụng tích phân", [
+                  (idx, v) => {
+                    const b = v + 1;
+                    return {
+                      q: `Câu ${idx}: Thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi đồ thị $y = \sqrt{x}$, trục $Ox$ và đường thẳng $x = ${b}$ quanh trục $Ox$ bằng:`,
+                      options: [`$\frac{${b * b}\pi}{2}$`, `$\frac{${b * b}}{2}$`, `$${b}\pi$`, `$\frac{${b}\pi}{2}$`],
+                      ans: 0,
+                      explain: `Áp dụng công thức $V = \pi \int_0^{${b}} (\sqrt{x})^2 dx = \pi \int_0^{${b}} x dx = \pi \cdot \frac{x^2}{2}\Big|_0^{${b}} = \frac{${b * b}\pi}{2}$.`,
+                      tip: `Bình phương $\sqrt{x}$ mất căn còn $x$, nhớ nhân $\pi$ ở kết quả cuối cùng.`
+                    };
+                  }
+                ])
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5",
+        volume: "Tập 2",
+        code: "CHƯƠNG V",
+        title: "PHƯƠNG PHÁP TỌA ĐỘ TRONG KHÔNG GIAN",
+        lessons: [
+          {
+            id: "b14_15",
+            code: "Bài 14 & 15",
+            title: "Phương trình mặt phẳng và Phương trình đường thẳng trong không gian",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Mặt phẳng $(P)$ và Đường thẳng $d$ trong $Oxyz$</h4><p>• <strong>Mặt phẳng $(P)$</strong> đi qua $M_0(x_0;y_0;z_0)$ có VTPT $\vec{n}=(A;B;C)$: $A(x-x_0) + B(y-y_0) + C(z-z_0) = 0$.<br/>• <strong>Đường thẳng $d$</strong> đi qua $M_0(x_0;y_0;z_0)$ có VTCP $\vec{u}=(a;b;c)$: $\begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases}$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm space-y-2"><h4 class="font-bold text-sky-800">⚡ Mẹo viết nhanh phương trình mặt phẳng & đường thẳng</h4><p>• <strong>Phương trình đoạn chắn:</strong> Mặt phẳng cắt 3 trục tọa độ tại $A(a;0;0), B(0;b;0), C(0;0;c)$ có phương trình $\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1$.<br/>• Khi đường thẳng vuông góc với mặt phẳng $(P)$, VTCP của đường thẳng chính là VTPT của $(P)$.</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Viết phương trình mặt phẳng, đường thẳng và khoảng cách",
+                questions: buildTenQuestions("b14_d1", "Mặt phẳng & Đường thẳng", [
+                  (idx, v) => ({
+                    q: `Câu ${idx}: Trong không gian $Oxyz$, mặt phẳng $(P): 2x - 3y + ${v + 1}z - 5 = 0$ có một vectơ pháp tuyến là:`,
+                    options: [
+                      `$\vec{n} = (2; -3; ${v + 1})$`,
+                      `$\vec{n} = (2; 3; ${v + 1})$`,
+                      `$\vec{n} = (-3; ${v + 1}; -5)$`,
+                      `$\vec{n} = (2; -3; -5)$`
+                    ],
+                    ans: 0,
+                    explain: `Mặt phẳng $Ax + By + Cz + D = 0$ có một vectơ pháp tuyến là $\vec{n} = (A; B; C) = (2; -3; ${v + 1})$.`,
+                    tip: `Lấy đúng 3 hệ số đứng trước $x, y, z$ (kèm cả dấu trừ nếu có), bỏ qua hệ số tự do $D$.`
+                  })
+                ])
+              }
+            ]
+          },
+          {
+            id: "b16_17",
+            code: "Bài 16 & 17",
+            title: "Công thức tính góc trong không gian và Phương trình mặt cầu",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Góc trong $Oxyz$ & Phương trình mặt cầu $(S)$</h4><p>• <strong>Góc giữa 2 đường thẳng:</strong> $\cos(d_1, d_2) = \frac{|\vec{u}_1 \cdot \vec{u}_2|}{|\vec{u}_1|\cdot|\vec{u}_2|}$.<br/>• <strong>Góc giữa đường thẳng $d$ và mặt phẳng $(P)$:</strong> $\sin(d, (P)) = \frac{|\vec{u}_d \cdot \vec{n}_P|}{|\vec{u}_d|\cdot|\vec{n}_P|}$ (Lưu ý hàm <strong>sin</strong>!).<br/>• <strong>Mặt cầu $(S)$</strong> tâm $I(a;b;c)$ bán kính $R$: $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm space-y-2"><h4 class="font-bold text-amber-800">⚡ Mẹo tìm tâm và bán kính mặt cầu dạng khai triển</h4><p>Với phương trình $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$:<br/>• Lấy hệ số của $x, y, z$ <strong>chia cho $-2$</strong> sẽ ra ngay tọa độ tâm $I(a; b; c)$.<br/>• Bán kính $R = \sqrt{a^2 + b^2 + c^2 - d}$ (điều kiện $a^2 + b^2 + c^2 - d > 0$).</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Xác định tâm, bán kính mặt cầu và tính góc trong Oxyz",
+                questions: buildTenQuestions("b16_d1", "Góc & Mặt cầu", [
+                  (idx, v) => {
+                    const r = v + 2;
+                    return {
+                      q: `Câu ${idx}: Trong không gian $Oxyz$, mặt cầu $(S): (x - 1)^2 + (y + 2)^2 + (z - 3)^2 = ${r * r}$ có tâm $I$ và bán kính $R$ là:`,
+                      options: [
+                        `$I(1; -2; 3), R = ${r}$`,
+                        `$I(-1; 2; -3), R = ${r}$`,
+                        `$I(1; -2; 3), R = ${r * r}$`,
+                        `$I(-1; 2; -3), R = ${r * r}$`
+                      ],
+                      ans: 0,
+                      explain: `So sánh với $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$, ta có tâm $I(1; -2; 3)$ và $R = \sqrt{${r * r}} = ${r}$.`,
+                      tip: `Đổi dấu số trong ngoặc để tìm tâm, và nhớ lấy CĂN BẬC HAI của vế phải để tìm bán kính $R$!`
+                    };
+                  }
+                ])
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6",
+        volume: "Tập 2",
+        code: "CHƯƠNG VI",
+        title: "XÁC SUẤT CÓ ĐIỀU KIỆN",
+        lessons: [
+          {
+            id: "b18_19",
+            code: "Bài 18 & 19",
+            title: "Xác suất có điều kiện, Công thức xác suất toàn phần và Công thức Bayes",
+            theory: `<div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-sm space-y-2"><h4 class="font-bold text-pink-700">Các công thức xác suất cốt lõi lớp 12</h4><p>• <strong>Xác suất có điều kiện:</strong> $P(A|B) = \frac{P(AB)}{P(B)}$ (với $P(B) > 0$).<br/>• <strong>Công thức nhân xác suất:</strong> $P(AB) = P(B) \cdot P(A|B) = P(A) \cdot P(B|A)$.<br/>• <strong>Công thức xác suất toàn phần:</strong> $P(A) = P(B)\cdot P(A|B) + P(\overline{B})\cdot P(A|\overline{B})$.<br/>• <strong>Công thức Bayes:</strong> $P(B|A) = \frac{P(B)\cdot P(A|B)}{P(A)}$.</p></div>`,
+            methods: `<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm space-y-2"><h4 class="font-bold text-sky-800">⚡ Mẹo vẽ Sơ đồ hình cây (Tree Diagram) giải mọi bài Bayes</h4><p>• <strong>Nhánh cấp 1:</strong> Chia không gian mẫu thành 2 trường hợp đối lập $B$ và $\overline{B}$ (tổng xác suất bằng $1$).<br/>• <strong>Nhánh cấp 2:</strong> Từ mỗi nhánh trên, chia tiếp thành $A$ và $\overline{A}$.<br/>• <strong>Quy tắc tính:</strong> Đi dọc theo một nhánh thì <strong>NHÂN</strong> các xác suất; gộp nhiều nhánh cùng kết quả thì <strong>CỘNG</strong> lại!</p></div>`,
+            forms: [
+              {
+                name: "Dạng 1: Tính xác suất có điều kiện, xác suất toàn phần và công thức Bayes",
+                questions: buildTenQuestions("b18_d1", "Xác suất điều kiện & Bayes", [
+                  (idx, v) => ({
+                    q: `Câu ${idx}: Cho hai biến cố $A$ và $B$ có $P(B) = 0,5$ và $P(AB) = 0,${v + 1}$. Xác suất có điều kiện $P(A|B)$ bằng:`,
+                    options: [
+                      `$0,${2 * (v + 1)}$`,
+                      `$0,${v + 1}$`,
+                      `$0,5$`,
+                      `$0,${5 + v + 1}$`
+                    ],
+                    ans: 0,
+                    explain: `Áp dụng công thức $P(A|B) = \frac{P(AB)}{P(B)} = \frac{0,${v + 1}}{0,5} = 0,${2 * (v + 1)}$.`,
+                    tip: `Biến cố đứng SAU dấu gạch thẳng $|$ luôn nằm ở DƯỚI MẪU SỐ.`
+                  })
+                ])
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DỮ LIỆU 30 ĐỀ ÔN THI (ĐỀ 01 LÀ ĐỀ THI THẬT THPT 2026 MÃ 0102 CÓ HÌNH VẼ SVG)
+    // =========================================================================
+    const REAL_EXAM_01 = {
+      id: 1,
+      title: "Đề số 01: Đề Thi Chính Thức Tốt Nghiệp THPT 2026 - Mã đề 0102 (Có hình vẽ minh họa)",
+      isUploaded: true,
+      uploadedImages: [],
+      description: "Đề thi chuẩn cấu trúc mới của Bộ GD&ĐT gồm 3 phần: Phần I (Trắc nghiệm 4 phương án), Phần II (Đúng/Sai), Phần III (Trả lời ngắn) kèm đầy đủ hình vẽ minh họa.",
+      questions: [
+        {
+          code: "Phần I - Câu 1",
+          text: "Cho hình lập phương $ABCD.A'B'C'D'$ (xem hình dưới). Vectơ nào sau đây bằng vectơ $\vec{AD}$?",
+          svg: `<svg width="180" height="145" viewBox="0 0 200 160" class="mx-auto my-2 bg-pink-50/40 rounded-xl p-1 border border-pink-200">
+            <rect x="45" y="55" width="80" height="80" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <polygon points="45,55 85,25 165,25 125,55" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <line x1="165" y1="25" x2="165" y2="105" stroke="#1e293b" stroke-width="2"/>
+            <line x1="125" y1="135" x2="165" y2="105" stroke="#1e293b" stroke-width="2"/>
+            <line x1="45" y1="135" x2="85" y2="105" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4"/>
+            <line x1="85" y1="25" x2="85" y2="105" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4"/>
+            <line x1="85" y1="105" x2="165" y2="105" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="72" y="22" font-size="12" font-weight="bold">A'</text>
+            <text x="168" y="24" font-size="12" font-weight="bold">B'</text>
+            <text x="128" y="53" font-size="12" font-weight="bold">C'</text>
+            <text x="28" y="56" font-size="12" font-weight="bold">D'</text>
+            <text x="73" y="102" font-size="12" font-weight="bold">A</text>
+            <text x="169" y="109" font-size="12" font-weight="bold">B</text>
+            <text x="128" y="148" font-size="12" font-weight="bold">C</text>
+            <text x="32" y="148" font-size="12" font-weight="bold">D</text>
+          </svg>`,
+          options: ["A. $\vec{AB}$", "B. $\vec{AA'}$", "C. $\vec{CD}$", "D. $\vec{B'C'}$"],
+          correctAnswer: "D"
+        },
+        {
+          code: "Phần I - Câu 11",
+          text: "Khảo sát thời gian (đơn vị: phút) học trực tuyến trong một ngày của 42 học sinh, người ta thu được mẫu số liệu ghép nhóm như sau:",
+          svg: `<div class="overflow-x-auto my-2">
+            <table class="bbt-table text-xs">
+              <tr class="bg-pink-100 font-bold">
+                <th>Thời gian học trực tuyến</th>
+                <td>$[10; 20)$</td><td>$[20; 30)$</td><td>$[30; 40)$</td><td>$[40; 50)$</td><td>$[50; 60)$</td><td>$[60; 70)$</td>
+              </tr>
+              <tr>
+                <th class="bg-pink-50">Số học sinh</th>
+                <td>$5$</td><td>$7$</td><td>$15$</td><td>$6$</td><td>$5$</td><td>$4$</td>
+              </tr>
+            </table>
+          </div>
+          <p class="text-sm font-semibold">Trung vị của mẫu số liệu trên thuộc nhóm nào sau đây?</p>`,
+          options: ["A. $[40; 50)$", "B. $[20; 30)$", "C. $[30; 40)$", "D. $[50; 60)$"],
+          correctAnswer: "C"
+        },
+        {
+          code: "Phần I - Câu 12",
+          text: "Cho hàm số $y = \frac{ax+b}{cx+d}$ ($c \ne 0, ad - bc \ne 0$) có bảng biến thiên như hình dưới đây. Đường tiệm cận đứng của đồ thị hàm số đã cho có phương trình là:",
+          svg: `<table class="bbt-table text-xs">
+            <tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$+\infty$</td></tr>
+            <tr><th>$y'$</th><td></td><td>$+$</td><td>$\parallel$</td><td>$+$</td><td></td></tr>
+            <tr><th>$y$</th><td>$-2$</td><td>$\nearrow$</td><td>$+\infty \;\parallel\; -\infty$</td><td>$\nearrow$</td><td>$-2$</td></tr>
+          </table>`,
+          options: ["A. $x = -2$", "B. $y = 1$", "C. $y = -2$", "D. $x = 1$"],
+          correctAnswer: "D"
+        },
+        {
+          code: "Phần III - Câu 1 (Trả lời ngắn)",
+          text: "Để chế tác một hạt cườm, người ta lấy một khối vật thể có dạng một khối tròn xoay được tạo thành khi quay hình phẳng giới hạn bởi trục $Ox$ và nửa trên của elip $\frac{x^2}{1,5^2} + \frac{y^2}{1^2} = 1$ quanh trục $Ox$; sau đó khoan dọc theo trục xoay. Lỗ khoan có dạng hình trụ với bán kính $0,1\text{ cm}$. Thể tích của hạt cườm đó bằng bao nhiêu $\text{cm}^3$ (làm tròn đến hàng phần trăm)?",
+          svg: `<svg width="240" height="125" viewBox="0 0 260 130" class="mx-auto my-2 bg-pink-50/40 rounded-xl p-1 border border-pink-200">
+            <line x1="20" y1="100" x2="245" y2="100" stroke="#334155" stroke-width="1.5"/>
+            <line x1="130" y1="15" x2="130" y2="115" stroke="#334155" stroke-width="1.5"/>
+            <path d="M 40 100 A 90 65 0 0 1 220 100" fill="#fbcfe8" fill-opacity="0.6" stroke="#db2777" stroke-width="2"/>
+            <line x1="40" y1="88" x2="220" y2="88" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4"/>
+            <text x="195" y="82" font-size="11" fill="#1d4ed8" font-weight="bold">y = 0,1</text>
+            <text x="155" y="32" font-size="11" fill="#be185d" font-weight="bold">x²/1,5² + y²/1² = 1</text>
+            <text x="120" y="114" font-size="11" font-weight="bold">O</text>
+            <text x="235" y="114" font-size="11" font-weight="bold">x</text>
+          </svg>`,
+          options: [],
+          correctAnswer: "6.19"
+        }
+      ]
+    };
+
+    // Tạo danh sách 30 đề thi (Lưu trong localStorage để Admin upload đề thật & chấm điểm bền vững)
+    const STORAGE_KEY_EXAMS = "tmu_bunny_math12_exams_v1";
+    const STORAGE_KEY_SUBS = "tmu_bunny_math12_subs_v1";
+
+    function loadExams() {
+      const saved = localStorage.getItem(STORAGE_KEY_EXAMS);
+      if (saved) return JSON.parse(saved);
+      const list = [REAL_EXAM_01];
+      for (let i = 2; i <= 30; i++) {
+        list.push({
+          id: i,
+          title: `Đề số ${String(i).padStart(2, "0")}: (Mục trống chờ Admin tải đề thi thật)`,
+          isUploaded: false,
+          uploadedImages: [],
+          description: "Chưa có file ảnh đề thi. Nếu bạn là Admin, hãy bấm nút tải ảnh đề thi thật lên mục này!",
+          questions: []
+        });
+      }
+      localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(list));
+      return list;
+    }
+
+    function saveExams(list) {
+      localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(list));
+    }
+
+    function loadSubmissions() {
+      const saved = localStorage.getItem(STORAGE_KEY_SUBS);
+      return saved ? JSON.parse(saved) : [];
+    }
+
+    function saveSubmissions(subs) {
+      localStorage.setItem(STORAGE_KEY_SUBS, JSON.stringify(subs));
+    }
+
+    // =========================================================================
+    // 3. TRẠNG THÁI ỨNG DỤNG (STATE)
+    // =========================================================================
+    let state = {
+      mainView: "study",
+      currentChapterId: "c1",
+      currentLessonId: "b1",
+      lessonTab: "theory",
+      selectedFormIndex: 0,
+      userAnswers: {}, // key: lessonId_formIdx_qIdx -> chosen option idx
+      role: "student", // "student" | "admin"
+      userName: "Học sinh: Khách",
+      userClass: "12A1",
+      currentExamId: 1
+    };
+
+    let examsData = loadExams();
+    let submissionsData = loadSubmissions();
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG & RENDER CHƯƠNG TRÌNH HỌC
+    // =========================================================================
+    function switchMainView(view) {
+      state.mainView = view;
+      document.getElementById("view-study").classList.toggle("hidden", view !== "study");
+      document.getElementById("view-exams").classList.toggle("hidden", view !== "exams");
+
+      document.getElementById("nav-study").className =
+        view === "study"
+          ? "px-4 py-2 rounded-full text-sm font-bold transition tab-active"
+          : "px-4 py-2 rounded-full text-sm font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 transition border border-pink-200";
+      document.getElementById("nav-exams").className =
+        view === "exams"
+          ? "px-4 py-2 rounded-full text-sm font-bold transition tab-active"
+          : "px-4 py-2 rounded-full text-sm font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 transition border border-pink-200";
+
+      if (view === "exams") {
+        renderExamGrid();
+        renderExamWorkspace();
+      }
+      renderMath();
+    }
+
+    function renderChapterSidebar() {
+      const container = document.getElementById("chapter-list");
+      container.innerHTML = CURRICULUM.map((chap) => {
+        const isCurrentChap = chap.id === state.currentChapterId;
+        return `
+          <div class="rounded-2xl border ${isCurrentChap ? "border-pink-400 bg-pink-50/70" : "border-pink-100 bg-white"} p-3 transition">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${chap.volume === "Tập 1" ? "bg-rose-100 text-rose-700" : "bg-indigo-100 text-indigo-700"}">${chap.volume} • ${chap.code}</span>
+            </div>
+            <div class="font-bold text-xs text-slate-800 mb-2 leading-snug">${chap.title}</div>
+            <div class="space-y-1 pl-2 border-l-2 border-pink-200">
+              ${chap.lessons
+                .map((les) => {
+                  const active = les.id === state.currentLessonId;
+                  return `
+                    <button onclick="selectLesson('${chap.id}', '${les.id}')" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                    active ? "bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow-sm" : "text-slate-600 hover:bg-pink-100/70"
+                  }">
+                      <span>🐰</span>
+                      <span><strong>${les.code}:</strong> ${les.title}</span>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectLesson(chapId, lessonId) {
+      state.currentChapterId = chapId;
+      state.currentLessonId = lessonId;
+      state.selectedFormIndex = 0;
+      renderChapterSidebar();
+      renderLessonContent();
+    }
+
+    function switchLessonTab(tab) {
+      state.lessonTab = tab;
+      ["theory", "method", "practice"].forEach((t) => {
+        document.getElementById(`ltab-${t}`).className =
+          t === tab
+            ? "px-4 py-2 rounded-xl text-sm font-bold tab-active transition"
+            : "px-4 py-2 rounded-xl text-sm font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 transition";
+      });
+      renderLessonContent();
+    }
+
+    function selectForm(idx) {
+      state.selectedFormIndex = idx;
+      renderLessonContent();
+    }
+
+    function answerPracticeQuestion(qKey, optIdx) {
+      state.userAnswers[qKey] = optIdx;
+      renderLessonContent();
+    }
+
+    function renderLessonContent() {
+      const chap = CURRICULUM.find((c) => c.id === state.currentChapterId) || CURRICULUM[0];
+      const lesson = chap.lessons.find((l) => l.id === state.currentLessonId) || chap.lessons[0];
+
+      document.getElementById("lesson-breadcrumb").innerText = `${chap.volume} • ${chap.code}: ${chap.title}`;
+      document.getElementById("lesson-title").innerText = `${lesson.code}. ${lesson.title}`;
+
+      const body = document.getElementById("lesson-body");
+
+      if (state.lessonTab === "theory") {
+        body.innerHTML = lesson.theory;
+      } else if (state.lessonTab === "method") {
+        body.innerHTML = lesson.methods;
+      } else {
+        const forms = lesson.forms || [];
+        const currentForm = forms[state.selectedFormIndex] || forms[0];
+
+        const formSelectorHtml = `
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${forms
+              .map(
+                (f, idx) => `
+              <button onclick="selectForm(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+                  idx === state.selectedFormIndex
+                    ? "bg-purple-600 text-white border-purple-600 shadow"
+                    : "bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100"
+                }">
+                🎯 ${f.name} (${f.questions.length} câu)
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+
+        const questionsHtml = currentForm.questions
+          .map((item, qIdx) => {
+            const qKey = `${lesson.id}_${state.selectedFormIndex}_${qIdx}`;
+            const picked = state.userAnswers[qKey];
+            const isAnswered = picked !== undefined;
+            const isCorrect = picked === item.ans;
+
+            return `
+              <div class="p-4 rounded-2xl border-2 ${
+                isAnswered ? (isCorrect ? "border-emerald-300 bg-emerald-50/30" : "border-rose-300 bg-rose-50/30") : "border-pink-100 bg-white"
+              } shadow-sm space-y-3">
+                <div class="font-bold text-slate-800 text-sm leading-relaxed">${item.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${item.options
+                    .map((opt, optIdx) => {
+                      let btnStyle = "border-pink-200 bg-pink-50/40 hover:bg-pink-100 text-slate-700";
+                      if (isAnswered) {
+                        if (optIdx === item.ans) {
+                          btnStyle = "border-emerald-500 bg-emerald-100 text-emerald-900 font-bold";
+                        } else if (optIdx === picked) {
+                          btnStyle = "border-rose-500 bg-rose-100 text-rose-900 font-bold";
+                        } else {
+                          btnStyle = "border-slate-200 bg-slate-50 text-slate-400";
+                        }
+                      }
+                      const label = ["A", "B", "C", "D"][optIdx];
+                      return `
+                        <button onclick="answerPracticeQuestion('${qKey}', ${optIdx})" class="text-left px-3.5 py-2 rounded-xl border text-xs transition flex items-center gap-2 ${btnStyle}">
+                          <span class="w-6 h-6 rounded-full bg-white border border-pink-300 flex items-center justify-center font-bold text-pink-600 shrink-0">${label}</span>
+                          <span>${opt}</span>
+                        </button>
+                      `;
+                    })
+                    .join("")}
+                </div>
+
+                ${
+                  isAnswered
+                    ? `
+                  <div class="mt-3 p-3.5 rounded-xl bg-gradient-to-r from-amber-50 via-pink-50 to-sky-50 border border-pink-200 text-xs space-y-1.5">
+                    <div class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                      ${isCorrect ? "🎉 Chính xác! Thỏ Hồng khen bạn giỏi quá!" : `❌ Chưa đúng rồi! Đáp án đúng là ${["A", "B", "C", "D"][item.ans]}.`}
+                    </div>
+                    <div class="text-slate-700"><strong>📝 Giải thích cách làm:</strong> ${item.explain}</div>
+                    <div class="text-purple-800 bg-white/80 p-2 rounded-lg border border-purple-200"><strong>⚡ Mẹo làm bài nhanh:</strong> ${item.tip}</div>
+                  </div>
+                `
+                    : `<div class="text-[11px] text-pink-500 italic">👉 Chọn một đáp án để xem ngay giải thích chi tiết và mẹo làm bài!</div>`
+                }
+              </div>
+            `;
+          })
+          .join("");
+
+        body.innerHTML = formSelectorHtml + `<div class="space-y-4">${questionsHtml}</div>`;
+      }
+
+      renderMath();
+    }
+
+    // =========================================================================
+    // 5. HỆ THỐNG 30 ĐỀ ÔN THI, UPLOAD ĐỀ THẬT & CHẤM BÀI ADMIN
+    // =========================================================================
+    function renderExamGrid() {
+      const grid = document.getElementById("exam-grid");
+      grid.innerHTML = examsData
+        .map((ex) => {
+          const active = ex.id === state.currentExamId;
+          const hasContent = ex.isUploaded || ex.uploadedImages.length > 0;
+          return `
+            <button onclick="selectExam(${ex.id})" class="p-2.5 rounded-xl border-2 text-center transition ${
+            active
+              ? "border-pink-600 bg-gradient-to-br from-pink-500 to-rose-400 text-white shadow-md scale-105"
+              : hasContent
+              ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+              : "border-pink-200 bg-pink-50/50 text-pink-700 hover:bg-pink-100"
+          }">
+              <div class="text-xs font-bold">Đề ${String(ex.id).padStart(2, "0")}</div>
+              <div class="text-[10px] mt-0.5">${hasContent ? "✅ Đã có đề" : "📤 Mục trống"}</div>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectExam(id) {
+      state.currentExamId = id;
+      renderExamGrid();
+      renderExamWorkspace();
+    }
+
+    function handleAdminUploadImages(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const customTitle = document.getElementById("admin-exam-title-input")?.value.trim();
+
+      let loadedCount = 0;
+      const newImages = [];
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          newImages.push(e.target.result);
+          loadedCount++;
+          if (loadedCount === files.length) {
+            const exam = examsData.find((x) => x.id === state.currentExamId);
+            exam.uploadedImages = [...exam.uploadedImages, ...newImages];
+            exam.isUploaded = true;
+            if (customTitle) exam.title = customTitle;
+            else if (exam.title.includes("Mục trống")) {
+              exam.title = `Đề số ${String(exam.id).padStart(2, "0")}: Đề Thi Thật THPT (Admin đã tải lên ${exam.uploadedImages.length} trang)`;
+            }
+            saveExams(examsData);
+            renderExamGrid();
+            renderExamWorkspace();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearAdminExamImages() {
+      const exam = examsData.find((x) => x.id === state.currentExamId);
+      if (!exam || exam.id === 1) return;
+      exam.uploadedImages = [];
+      exam.isUploaded = false;
+      exam.title = `Đề số ${String(exam.id).padStart(2, "0")}: (Mục trống chờ Admin tải đề thi thật)`;
+      saveExams(examsData);
+      renderExamGrid();
+      renderExamWorkspace();
+    }
+
+    function submitStudentExam() {
+      const studentAnswerText = document.getElementById("student-ans-textarea")?.value.trim();
+      const fileInput = document.getElementById("student-work-images");
+      const files = Array.from(fileInput?.files || []);
+
+      if (!studentAnswerText && files.length === 0) {
+        alert("Bạn hãy nhập đáp án hoặc tải ảnh bài làm tự luận trước khi nộp nhé! 🐰");
+        return;
+      }
+
+      const saveSub = (imgList) => {
+        const newSub = {
+          id: Date.now(),
+          examId: state.currentExamId,
+          studentName: state.userName,
+          studentClass: state.userClass,
+          submittedAt: new Date().toLocaleString("vi-VN"),
+          answersText: studentAnswerText,
+          workImages: imgList,
+          score: null,
+          adminFeedback: ""
+        };
+        submissionsData.unshift(newSub);
+        saveSubmissions(submissionsData);
+        alert("🎉 Nộp bài thành công! Chờ Admin chấm điểm và nhận xét nhé!");
+        renderExamWorkspace();
+      };
+
+      if (files.length === 0) {
+        saveSub([]);
+      } else {
+        const imgs = [];
+        let count = 0;
+        files.forEach((f) => {
+          const r = new FileReader();
+          r.onload = (e) => {
+            imgs.push(e.target.result);
+            count++;
+            if (count === files.length) saveSub(imgs);
+          };
+          r.readAsDataURL(f);
+        });
+      }
+    }
+
+    function gradeSubmission(subId) {
+      const scoreVal = document.getElementById(`score-input-${subId}`)?.value.trim();
+      const noteVal = document.getElementById(`note-input-${subId}`)?.value.trim();
+      if (!scoreVal) {
+        alert("Admin vui lòng nhập điểm số cho học sinh!");
+        return;
+      }
+      const sub = submissionsData.find((s) => s.id === subId);
+      if (sub) {
+        sub.score = scoreVal;
+        sub.adminFeedback = noteVal || "Đã chấm bài!";
+        saveSubmissions(submissionsData);
+        alert("✅ Đã lưu điểm và nhận xét cho học sinh!");
+        renderExamWorkspace();
+      }
+    }
+
+    function renderExamWorkspace() {
+      const exam = examsData.find((x) => x.id === state.currentExamId) || examsData[0];
+      const ws = document.getElementById("exam-workspace");
+      const examSubs = submissionsData.filter((s) => s.examId === exam.id);
+
+      // Admin Upload Box (Hiển thị khi đăng nhập Admin)
+      const adminUploadPanel =
+        state.role === "admin"
+          ? `
+        <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-300 mb-5 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="font-bold text-purple-800 text-sm">👑 Bảng Điều Khiển Admin — Tải Đề Thi Thật Lên Mục Này</h4>
+            ${
+              exam.id !== 1 && exam.uploadedImages.length > 0
+                ? `<button onclick="clearAdminExamImages()" class="text-xs px-3 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">🗑️ Xóa ảnh đề này</button>`
+                : ""
+            }
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Đặt tên đề thi (VD: Đề Sở GD Hà Nội 2026)</label>
+              <input id="admin-exam-title-input" type="text" value="${exam.title}" class="w-full px-3 py-2 rounded-xl border border-purple-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Chọn ảnh chụp đề thi thật (Hỗ trợ chọn nhiều trang ảnh)</label>
+              <input type="file" accept="image/*" multiple onchange="handleAdminUploadImages(event)" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-purple-600 file:text-white hover:file:bg-purple-700" />
+            </div>
+          </div>
+        </div>
+      `
+          : "";
+
+      // Nội dung đề thi (Câu hỏi mẫu có ảnh SVG ở Đề 01 + Ảnh đề thật Admin tải lên)
+      const builtInQuestionsHtml =
+        exam.questions && exam.questions.length > 0
+          ? `<div class="space-y-4 mb-5">
+              ${exam.questions
+                .map(
+                  (q) => `
+                <div class="p-4 rounded-2xl bg-pink-50/40 border border-pink-200 space-y-2">
+                  <div class="text-xs font-bold text-pink-700">${q.code}</div>
+                  <div class="text-sm text-slate-800">${q.text}</div>
+                  ${q.svg || ""}
+                  ${
+                    q.options.length
+                      ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold text-slate-700 pt-1">
+                          ${q.options.map((o) => `<div class="p-2 bg-white rounded-lg border border-pink-100">${o}</div>`).join("")}
+                        </div>`
+                      : ""
+                  }
+                </div>
+              `
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      const uploadedImagesHtml =
+        exam.uploadedImages && exam.uploadedImages.length > 0
+          ? `<div class="space-y-4 mb-5">
+              <div class="text-xs font-bold text-emerald-700">📸 Ảnh Đề Thi Thật Do Admin Tải Lên (${exam.uploadedImages.length} trang):</div>
+              ${exam.uploadedImages
+                .map(
+                  (src, i) => `
+                <div class="border-2 border-pink-200 rounded-2xl overflow-hidden bg-slate-50 p-2">
+                  <div class="text-[11px] font-bold text-pink-600 mb-1">Trang ${i + 1}</div>
+                  <img src="${src}" alt="Đề thi trang ${i + 1}" class="max-w-full mx-auto rounded-xl shadow-sm" />
+                </div>
+              `
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      const emptyNotice =
+        !builtInQuestionsHtml && !uploadedImagesHtml
+          ? `<div class="p-8 text-center rounded-2xl bg-pink-50/60 border-2 border-dashed border-pink-300 mb-5">
+              <div class="text-4xl mb-2">🐰📄</div>
+              <div class="font-bold text-pink-700">Mục Đề Số ${String(exam.id).padStart(2, "0")} Hiện Đang Trống</div>
+              <p class="text-xs text-slate-600 mt-1">Chuyển sang quyền <strong>Admin</strong> ở góc trên bên phải để tải ảnh đề thi thật lên mục này nhé!</p>
+            </div>`
+          : "";
+
+      // Khu vực Nộp bài của Học sinh
+      const studentSubmitBox = `
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-purple-50 to-sky-50 border-2 border-pink-200 space-y-3 mb-6">
+          <h4 class="font-bold text-pink-800 text-sm">✍️ Khu Vực Nộp Bài Làm Của Học Sinh (${state.userName})</h4>
+          <textarea id="student-ans-textarea" rows="3" placeholder="Nhập đáp án trắc nghiệm (VD: 1D, 2B, 3D...) và lời giải chi tiết phần tự luận tại đây..." class="w-full p-3 rounded-xl border border-pink-300 text-xs bg-white outline-none focus:border-pink-500"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">📎 Đính kèm ảnh chụp giấy nháp / bài tự luận (tùy chọn):</label>
+              <input id="student-work-images" type="file" accept="image/*" multiple class="text-xs file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-pink-500 file:text-white" />
+            </div>
+            <button onclick="submitStudentExam()" class="px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 shadow hover:opacity-95">
+              🚀 Nộp Bài Cho Admin Chấm
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Danh sách bài đã nộp & Giao diện chấm điểm của Admin
+      const submissionsListHtml = `
+        <div class="space-y-3">
+          <h4 class="font-bold text-slate-800 text-sm">📋 Danh Sách Bài Đã Nộp & Bảng Điểm (${examSubs.length} bài)</h4>
+          ${
+            examSubs.length === 0
+              ? `<p class="text-xs text-slate-500 italic">Chưa có học sinh nào nộp bài cho đề này.</p>`
+              : examSubs
+                  .map(
+                    (sub) => `
+              <div class="p-4 rounded-2xl border border-pink-200 bg-white shadow-sm space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-bold text-pink-700 text-sm">${sub.studentName}</span>
+                    <span class="text-xs text-slate-500 ml-2">(${sub.studentClass} • Nộp lúc: ${sub.submittedAt})</span>
+                  </div>
+                  <div>
+                    ${
+                      sub.score !== null
+                        ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">🏆 Điểm: ${sub.score} / 10</span>`
+                        : `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">⏳ Chờ Admin chấm</span>`
+                    }
+                  </div>
+                </div>
+                <div class="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 whitespace-pre-line text-slate-700">${sub.answersText || "(Học sinh nộp bài bằng hình ảnh)"}</div>
+                ${
+                  sub.workImages && sub.workImages.length > 0
+                    ? `<div class="flex gap-2 overflow-x-auto py-1">
+                        ${sub.workImages.map((img) => `<img src="${img}" class="h-28 rounded-lg border border-pink-200" />`).join("")}
+                      </div>`
+                    : ""
+                }
+                ${
+                  sub.adminFeedback
+                    ? `<div class="text-xs text-purple-800 bg-purple-50 p-2 rounded-lg border border-purple-200"><strong>👑 Nhận xét của Admin:</strong> ${sub.adminFeedback}</div>`
+                    : ""
+                }
+                ${
+                  state.role === "admin"
+                    ? `<div class="pt-2 border-t border-pink-100 flex flex-wrap items-center gap-2">
+                        <input id="score-input-${sub.id}" type="number" step="0.25" min="0" max="10" value="${sub.score ?? ""}" placeholder="Nhập điểm (0-10)" class="w-32 px-2.5 py-1.5 rounded-lg border border-purple-300 text-xs" />
+                        <input id="note-input-${sub.id}" type="text" value="${sub.adminFeedback ?? ""}" placeholder="Lời phê của giáo viên..." class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-lg border border-purple-300 text-xs" />
+                        <button onclick="gradeSubmission(${sub.id})" class="px-3.5 py-1.5 rounded-lg bg-purple-600 text-white font-bold text-xs hover:bg-purple-700">💾 Lưu Điểm</button>
+                      </div>`
+                    : ""
+                }
+              </div>
+            `
+                  )
+                  .join("")
+          }
+        </div>
+      `;
+
+      ws.innerHTML = `
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-pink-700">${exam.title}</h3>
+          <p class="text-xs text-slate-500 mt-0.5">${exam.description}</p>
+        </div>
+        ${adminUploadPanel}
+        ${builtInQuestionsHtml}
+        ${uploadedImagesHtml}
+        ${emptyNotice}
+        ${studentSubmitBox}
+        ${submissionsListHtml}
+      `;
+
+      renderMath();
+    }
+
+    // =========================================================================
+    // 6. ĐĂNG NHẬP HỌC SINH & ADMIN
+    // =========================================================================
+    function openAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function setAuthTab(tab) {
+      document.getElementById("auth-tab-student").className =
+        tab === "student" ? "flex-1 py-2 rounded-lg text-sm font-bold tab-active" : "flex-1 py-2 rounded-lg text-sm font-bold text-pink-700";
+      document.getElementById("auth-tab-admin").className =
+        tab === "admin" ? "flex-1 py-2 rounded-lg text-sm font-bold tab-active" : "flex-1 py-2 rounded-lg text-sm font-bold text-pink-700";
+
+      document.getElementById("auth-form-student").classList.toggle("hidden", tab !== "student");
+      document.getElementById("auth-form-admin").classList.toggle("hidden", tab !== "admin");
+    }
+
+    function updateAuthUI() {
+      document.getElementById("user-avatar").innerText = state.role === "admin" ? "👑" : "🐰";
+      document.getElementById("user-name-display").innerText = state.userName;
+      document.getElementById("user-role-display").innerText =
+        state.role === "admin" ? "Quyền Admin: Tải đề & Chấm điểm" : `Lớp ${state.userClass} • Bấm để đổi`;
+      const tag = document.getElementById("exam-role-tag");
+      if (tag) {
+        tag.innerText = state.role === "admin" ? "Admin (Giáo viên)" : "Học sinh";
+        tag.className =
+          state.role === "admin"
+            ? "px-3 py-1 rounded-lg text-xs font-bold bg-purple-600 text-white"
+            : "px-3 py-1 rounded-lg text-xs font-bold bg-pink-600 text-white";
+      }
+    }
+
+    function loginAsStudent() {
+      const name = document.getElementById("student-name-input").value.trim() || "Thỏ Con Chăm Học";
+      const cls = document.getElementById("student-class-input").value.trim() || "12A1";
+      state.role = "student";
+      state.userName = `Học sinh: ${name}`;
+      state.userClass = cls;
+      updateAuthUI();
+      closeAuthModal();
+      if (state.mainView === "exams") renderExamWorkspace();
+    }
+
+    function loginAsAdmin() {
+      const name = document.getElementById("admin-name-input").value.trim() || "Admin Toán 12";
+      const pass = document.getElementById("admin-pass-input").value;
+      if (pass !== "admin123") {
+        document.getElementById("admin-error").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("admin-error").classList.add("hidden");
+      state.role = "admin";
+      state.userName = name;
+      updateAuthUI();
+      closeAuthModal();
+      if (state.mainView === "exams") renderExamWorkspace();
+    }
+
+    // Khởi chạy trang web
+    window.addEventListener("DOMContentLoaded", () => {
+      renderChapterSidebar();
+      renderLessonContent();
+      updateAuthUI();
+    });
+  </script>
+</body>
+</html>
